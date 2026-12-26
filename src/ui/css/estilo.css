@@ -1,3 +1,13 @@
+/* A fonte do Streamlit desenha alguns emojis (☕ 🔒) em preto e branco.
+   "Emojis" usa a fonte colorida do próprio aparelho, só para os códigos de emoji. */
+@font-face {
+  font-family: "Emojis";
+  src: local("Segoe UI Emoji"), local("Apple Color Emoji"), local("Noto Color Emoji");
+  unicode-range: U+203C, U+2049, U+2139, U+2194-21AA, U+231A-23FF, U+25AA-25FE, U+2600-27BF,
+                 U+2934-2935, U+2B05-2B55, U+3030, U+303D, U+FE0F, U+1F000-1FAFF;
+}
+.texto, [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {
+  font-family: "Emojis", "Source Sans", "Source Sans Pro", sans-serif;}
 .block-container {padding-top: 4rem; max-width: 1250px;}
 .hero {background: linear-gradient(120deg, #0C1F3A 0%, #087F8E 70%, #0FB5C9 130%);
        border-radius: 14px; padding: 14px 24px; color: #fff; margin-bottom: 14px;}
@@ -5,7 +15,5 @@
 .hero p {margin: 4px 0 0 0; opacity: .92; font-size: .92rem;}
 [data-testid="stHeaderActionElements"] {display: none !important;}  /* esconde o ícone de link dos títulos */
 .texto {border: 1px solid rgba(128,128,128,.35); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px;
-        line-height: 1.6; min-height: 320px; overflow-wrap: anywhere;
-        /* as fontes de emoji garantem o desenho colorido no Windows, no Mac e no celular */
-        font-family: "Source Sans", "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;}
+        line-height: 1.6; min-height: 320px; overflow-wrap: anywhere;}
 .texto--vazio {display: flex; align-items: center; justify-content: center; color: #7b8a94;}
