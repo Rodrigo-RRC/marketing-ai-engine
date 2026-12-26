@@ -1,222 +1,36 @@
-# Marketing AI Engine
+# Gerador de Conteúdo com IA (Marketing AI Engine)
 
-Motor estratégico de geração de conteúdo com arquitetura modular, controle estrutural de prompt e salvaguardas de coerência causal.
----
+Página em Streamlit que escreve textos de marketing: posts, artigos e e-mails.
+O visitante escolhe tema, plataforma, objetivo, tom, público e tamanho, e usa a **própria chave** de IA.
 
-<p align="center">
-  <img src="src/images/initial_picture.png" width="1200">
-</p>
+- 3 idiomas: português, inglês e espanhol (a página e o texto gerado).
+- 4 empresas de IA: Groq, OpenAI, Google Gemini e Anthropic Claude.
+- Resultado para copiar ou baixar em .txt.
 
-## Para criar um chave API em GROQ:
- - IMPORTANTE: Para abrir a janela em outra aba pressione __CTRL__ e clique no __link__
- - Acesse: https://console.groq.com/
- - Cadastre-se
- - Acesse: https://console.groq.com/keys
- - Crie a Chave API
- - Ir para: https://console.groq.com/docs/rate-limits
- - Escolher: Free Plan Limits
- - Modelo: __llama-3.3-70b-versatile__ (OBS: Pode sofrer alterações)
- - Clique logo abaixo, coloque a chave API no local indicado e pressione Enter
- - Divirta-se!!!
-
-<p align="left">
-  <a href="https://marketing-ai-engine-ia.streamlit.app/">
-    <img src="https://img.shields.io/badge/▶️%20Abrir%20Aplicação-Streamlit-red?style=for-the-badge">
-  </a>
-</p>
-
----
-
-## 📌 Visão Geral
-
-O Marketing AI Engine é uma aplicação construída em Streamlit que utiliza LLM (Groq + Llama 3.3 70B) para geração de conteúdo estratégico estruturado.
-
-Diferente de geradores simples de texto, este projeto implementa:
-
-- Arquitetura modular limpa
-- Separação de responsabilidades (core, services, models, prompts, ui)
-- Prompt coercitivo estruturado
-- Controle de causalidade e precisão textual
-- Objetivo estratégico configurável
-- Integração organizada com LLM via LangChain
-
-O foco não é apenas gerar texto, mas estruturar raciocínio estratégico dentro de uma arquitetura organizada.
-
----
-
-## 🏗️ Arquitetura do Projeto
-
-```
-marketing-ai-engine/
-├── runtime.txt
-├── .gitignore
-├── .env
-├── .venv/                 (não versionado)
-├── requirements.txt
-├── README.md
-└── src/
-    ├── app.py
-    ├── core/
-    │   ├── __init__.py
-    │   └── config.py
-    ├── services/
-    │   ├── __init__.py
-    │   └── llm_service.py
-    ├── prompts/
-    │   ├── __init__.py
-    │   └── content_prompt.py
-    ├── models/
-    │   ├── __init__.py
-    │   └── request_model.py
-    └── ui/
-        ├── __init__.py
-        └── interface.py
-```
-
-### Camadas
-
-- core/ → Configuração e validação de ambiente
-- services/ → Integração com LLM e orquestração
-- prompts/ → Engenharia estruturada de geração
-- models/ → Validação com Pydantic
-- ui/ → Interface Streamlit
-
-Essa separação permite escalabilidade futura (multi-agente, modo campanha, etc).
-
----
-
-## 🧠 Engenharia de Prompt
-
-O sistema utiliza:
-
-- System prompt com controle de:
-  - Estrutura obrigatória em Markdown
-  - Técnicas de persuasão (AIDA, PAS)
-  - Controle de causalidade
-  - Restrição de afirmações imprecisas
-
-- Prompt estruturado com:
-  - Objetivo estratégico
-  - Palavra-chave principal
-  - Subtítulos coercitivos
-  - Regras de densidade informativa
-
-Isso reduz respostas superficiais e melhora consistência.
-
----
-
-## 🎯 Funcionalidades
-
-- Seleção de objetivo estratégico:
-  - Autoridade
-  - Conversão
-  - Engajamento
-  - Educação de Mercado
-
-- Integração de palavras-chave
-- Estrutura obrigatória do conteúdo
-- Controle de tom
-- Geração para múltiplas plataformas
-
----
-
-## ⚙️ Stack Tecnológica
-
-- Python 3.x
-- Streamlit
-- LangChain
-- Groq API
-- Pydantic
-- python-dotenv
-
----
-## 🚀 Como Executar Localmente
-
-
-### 1️⃣ Clonar o repositório
+## Rodar no computador
 
 ```bash
-git clone https://github.com/SEU_REPOSITORIO.git
-cd marketing-ai-engine
-```
-
-### 2️⃣ Criar ambiente virtual
-
-```bash
-python -m venv .venv
-```
-
-### 3️⃣ Ativar o ambiente
-
-**Linux / Mac:**
-
-```bash
-source .venv/bin/activate
-```
-
-**Windows:**
-
-```bash
-.venv\Scripts\activate
-```
-
-### 4️⃣ Instalar dependências
-
-```bash
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-### 5️⃣ Executar aplicação
-
-```bash
 streamlit run src/app.py
 ```
 
----
+Não usa `.env`: a chave é digitada na barra lateral e fica só na sessão.
 
-## 🔑 Variável de Ambiente
+## Pastas
 
-Defina sua variável de ambiente:
+| Arquivo | O que faz |
+|---|---|
+| `src/app.py` | Liga as partes (arquivo principal no Streamlit Cloud) |
+| `src/ui/interface.py` | A tela: barra lateral, formulário e resultado |
+| `src/ui/textos.py` | Todas as frases nos 3 idiomas, empresas de IA, modelos e `DATA_VERIFICACAO` |
+| `src/ui/css/` | Visual e fonte das bandeiras |
+| `src/prompts/content_prompt.py` | Monta o pedido para a IA |
+| `src/services/llm_service.py` | Regras de escrita e conversa com a IA |
+| `src/models/request_model.py` | Confere os campos antes de chamar a IA |
 
-```bash
-GROQ_API_KEY=your_api_key_here
-```
+## Limites
 
-Ou utilize o campo de input na sidebar da aplicação.
-
----
-
-## 🧪 Objetivo do Projeto
-
-Este projeto foi desenvolvido como laboratório de arquitetura LLM com foco em:
-
-- Engenharia de prompt estruturada
-- Controle de alucinação textual
-- Separação clara de camadas
-- Produção de aplicação deployável
-- Estrutura escalável para evolução futura
-
-Não é apenas um gerador de texto, mas um estudo aplicado de integração LLM com arquitetura organizada.
-
----
-
-## 📌 Próximos Passos (Roadmap)
-
-- Separação Estratégia → Execução
-- Modo campanha multi-conteúdo
-- Memória de marca
-- Validação factual externa
-- Perfil multi-especialista
-
----
-
-<p align="center">
-  <a href="https://rodrigo-rrc.github.io/Projetos_IA/" target="_blank">
-    <img src="https://img.shields.io/badge/⬅️ Voltar para o índice interativo-blue?style=for-the-badge" alt="Voltar para o índice interativo"/>
-  </a>
-</p>
-
-## 👤 Autor
-
-Rodrigo Ribeiro  
-Ciência de Dados | Arquitetura LLM | Automação Inteligente
+- O texto precisa de revisão: a IA pode errar nomes, dados e preços.
+- Na Groq, o plano grátis tem limite por minuto e por dia.
+- Os modelos mudam. Confira os nomes em `src/ui/textos.py` antes de publicar.

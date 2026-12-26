@@ -1,55 +1,28 @@
-"""
-LLM service module.
-"""
+# llm_service.py - conversa com a IA. Funciona com qualquer empresa que aceite o formato da OpenAI.
 
-from langchain_groq import ChatGroq
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StrOutputParser
+import re  # tira marcas de formatação que sobrarem
+
+from langchain_openai import ChatOpenAI
+
+REGRAS = """Você é um redator de marketing para pequenos negócios.
+
+REGRAS:
+1. Escreva como uma pessoa experiente: frases claras, sem clichês e sem enrolação.
+2. NÃO invente: nada de números, preços, pesquisas, fontes, prêmios ou depoimentos que não estejam no pedido.
+3. Se faltar uma informação importante (preço, endereço, telefone), deixe entre colchetes. Ex.: [seu WhatsApp].
+4. Não prometa resultado garantido. Em saúde, não prometa cura.
+5. Texto simples: sem Markdown, sem HTML, sem asteriscos.
+6. Devolva só o texto pronto, sem explicar o que fez."""
 
 
-def initialize_llm(api_key: str) -> ChatGroq:
-    return ChatGroq(
-        model="llama-3.3-70b-versatile",
-        temperature=0.5,
-        api_key=api_key,
-    )
-
-
-def generate_content(llm: ChatGroq, prompt: str) -> str:
-    template = ChatPromptTemplate.from_messages([
-        ("system", """
-            Você é um Estrategista Sênior de Marketing Digital especializado em:
-
-            - SEO avançado
-            - Copywriting persuasivo
-            - Psicologia do consumo
-            - Estrutura AIDA e PAS
-            - Estratégias de conversão e retenção
-
-            REGRAS OBRIGATÓRIAS:
-
-            1. Nunca produza conteúdo superficial.
-            2. Sempre desenvolva argumentos com profundidade.
-            3. Estruture o texto com um título forte, subtítulos claros e parágrafos bem desenvolvidos.
-               Não utilize marcação técnica como Markdown, HTML ou qualquer sintaxe de formatação.
-            4. Integre palavras-chave naturalmente.
-            5. Aplique técnicas reais de persuasão implicitamente, sem mencioná-las ou explicá-las.
-            6. Evite frases genéricas como “você já parou para pensar”.
-            7. O conteúdo deve parecer escrito por um especialista humano experiente.
-
-            CONTROLE DE PRECISÃO:
-
-            8. Não estabeleça relações de causa e efeito entre fenômenos distintos sem base científica clara.
-            9. Não misture problemas ambientais diferentes como se fossem consequência direta uns dos outros.
-            10. Se não tiver certeza absoluta da relação causal, descreva como fenômenos correlacionados, não causais.
-            11. Evite exageros ou afirmações científicas imprecisas.
-            12. Sempre que o tema envolver saúde, inclua mecanismos fisiológicos, hormonais ou clínicos específicos quando aplicável.
-            13. Evite percentuais genéricos como 30% ou 25% sem contextualização clara.
-            14. Prefira explicações mecanísticas a afirmações amplas.
-            15. Quando for utilizar números, percentuais, etc..., deixe claro a fonte ou as fontes de onde você o(s) extraiu 
-            """),
-        ("human", "{prompt}")
-    ])
-
-    chain = template | llm | StrOutputParser()
-    return chain.invoke({"prompt": prompt})
+def gerar_texto(pedido, config):
+    """Manda as regras e o pedido. "config" traz a chave, o endereço e o modelo do visitante."""
+    ajustes = {}
+    if "groq.com" in config["base_url"]:
+        ajustes["reasoning_effort"] = "low"  # "pensa" pouco: gasta menos do limite grátis
+        ajustes["max_tokens"] = 3000         # cabe no limite por minuto do plano grátis
+    ia = ChatOpenAI(api_key=config["chave"], base_url=config["base_url"], model=config["modelo"], **ajustes)
+    texto = ia.invoke([("system", REGRAS), ("human", pedido)]).text
+    texto = texto.replace("**", "")                       # negrito que a IA às vezes insiste em usar
+    texto = re.sub(r"(?m)^#{1,6}\s+", "", texto)          # "## Título" vira "Título" (hashtags ficam)
+    return texto.strip()

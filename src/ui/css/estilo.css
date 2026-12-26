@@ -1,0 +1,9 @@
+.block-container {padding-top: 4rem; max-width: 1250px;}
+.hero {background: linear-gradient(120deg, #0C1F3A 0%, #087F8E 70%, #0FB5C9 130%);
+       border-radius: 14px; padding: 14px 24px; color: #fff; margin-bottom: 14px;}
+.hero h1 {margin: 0; font-size: 1.4rem; color: #fff; padding: 0;}
+.hero p {margin: 4px 0 0 0; opacity: .92; font-size: .92rem;}
+[data-testid="stHeaderActionElements"] {display: none !important;}  /* esconde o ícone de link dos títulos */
+.texto {border: 1px solid rgba(128,128,128,.35); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px;
+        line-height: 1.6; min-height: 320px; overflow-wrap: anywhere;}
+.texto--vazio {display: flex; align-items: center; justify-content: center; color: #7b8a94;}

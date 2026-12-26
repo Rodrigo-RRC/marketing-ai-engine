@@ -1,20 +1,19 @@
-"""
-Pydantic model for validating user request.
-"""
+# request_model.py - confere os dados do formulário antes de gastar uma chamada de IA.
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ContentRequest(BaseModel):
-    topic: str = Field(min_length=3)
-    platform: str
-    tone: str
-    audience: str
-    length: str
-    include_cta: bool
-    include_hashtags: bool
-    include_emojis: bool
-    keywords: str | None = None
-    strategic_goal: str = "Autoridade"
+    model_config = ConfigDict(str_strip_whitespace=True)  # tira espaços das pontas
 
-    
+    idioma: str
+    tema: str = Field(min_length=3)
+    plataforma: str
+    tom: str
+    publico: str
+    tamanho: str
+    objetivo: str
+    palavras: str = ""
+    cta: bool = False
+    hashtags: bool = False
+    emojis: bool = False

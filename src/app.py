@@ -1,43 +1,12 @@
-"""
-Application entry point.
-"""
-import sys
-import os
+# app.py - Gerador de Conteúdo com IA (Marketing AI Engine).
+# Rodar da raiz do projeto: streamlit run src/app.py
+# Este arquivo só liga as partes: a tela fica em ui/, o pedido em prompts/ e a IA em services/.
 
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import sys  # diz ao Python onde procurar as pastas do projeto
+from pathlib import Path
 
+sys.path.append(str(Path(__file__).resolve().parent))
 
-import streamlit as st
+from ui.interface import mostrar_pagina  # noqa: E402
 
-from dotenv import load_dotenv
-
-from core.config import get_groq_api_key
-from services.llm_service import initialize_llm
-from ui.interface import render_interface
-
-
-def main() -> None:
-
-    st.set_page_config(
-        page_title="Marketing AI Engine",
-        layout = "wide",
-        initial_sidebar_state="expanded"
-        )
-
-    load_dotenv()
-
-    user_key = st.sidebar.text_input("Groq API Key", type="password")
-
-    try:
-        api_key = get_groq_api_key(user_key)
-    except ValueError as e:
-        st.error(str(e))
-        st.stop()
-
-    llm = initialize_llm(api_key)
-
-    render_interface(llm)
-
-
-if __name__ == "__main__":
-    main()
+mostrar_pagina()
