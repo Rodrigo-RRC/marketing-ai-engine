@@ -75,7 +75,7 @@ def formulario(t, config):
     c1, c2, c3 = st.columns(3)
     dados["cta"] = c1.checkbox(t["cta"], value=True, key="cta")
     dados["hashtags"] = c2.checkbox(t["hashtags"], key="hashtags")
-    dados["emojis"] = c3.checkbox(t["emojis"], key="emojis")
+    dados["emojis"] = c3.checkbox(t["emojis"], value=True, key="emojis")
     # sem chave, o botão fica travado
     clicou = st.button(t["gerar"], type="primary", width="stretch", disabled=not config["chave"])
     return dados, clicou

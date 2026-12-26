@@ -5,5 +5,7 @@
 .hero p {margin: 4px 0 0 0; opacity: .92; font-size: .92rem;}
 [data-testid="stHeaderActionElements"] {display: none !important;}  /* esconde o ícone de link dos títulos */
 .texto {border: 1px solid rgba(128,128,128,.35); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px;
-        line-height: 1.6; min-height: 320px; overflow-wrap: anywhere;}
+        line-height: 1.6; min-height: 320px; overflow-wrap: anywhere;
+        /* as fontes de emoji garantem o desenho colorido no Windows, no Mac e no celular */
+        font-family: "Source Sans", "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;}
 .texto--vazio {display: flex; align-items: center; justify-content: center; color: #7b8a94;}

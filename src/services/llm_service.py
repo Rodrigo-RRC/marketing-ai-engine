@@ -11,7 +11,7 @@ REGRAS:
 2. NÃO invente: nada de números, preços, pesquisas, fontes, prêmios ou depoimentos que não estejam no pedido.
 3. Se faltar uma informação importante (preço, endereço, telefone), deixe entre colchetes. Ex.: [seu WhatsApp].
 4. Não prometa resultado garantido. Em saúde, não prometa cura.
-5. Texto simples: sem Markdown, sem HTML, sem asteriscos.
+5. Texto simples: sem Markdown, sem HTML, sem asteriscos. Emojis são permitidos quando o pedido mandar usar.
 6. Devolva só o texto pronto, sem explicar o que fez."""
 
 

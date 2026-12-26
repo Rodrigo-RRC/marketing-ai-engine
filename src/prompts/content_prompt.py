@@ -13,6 +13,7 @@ TONS = {"informativo": "informativo, claro e objetivo", "inspirador": "inspirado
 PUBLICOS = {"geral": "público geral", "profissionais": "profissionais da área", "empresas": "empresas",
             "mulheres": "mulheres", "homens": "homens"}
 TAMANHOS = {"curto": "até 100 palavras", "medio": "até 250 palavras", "longo": "até 500 palavras"}
+EMOJIS = {"curto": "3 a 4", "medio": "5 a 7", "longo": "7 a 10"}  # quantos, conforme o tamanho
 OBJETIVOS = {
     "conversao": "vender: mostre o benefício e leve ao próximo passo",
     "engajamento": "gerar comentários: traga uma pergunta que dê vontade de responder",
@@ -35,5 +36,9 @@ def montar_pedido(d):
         linhas.append(f"Use estas palavras-chave de forma natural: {d.palavras}")
     linhas.append("Termine com uma chamada para ação clara." if d.cta else "Não coloque chamada para ação.")
     linhas.append("No fim, coloque de 5 a 8 hashtags ligadas ao tema." if d.hashtags else "Não use hashtags.")
-    linhas.append("Use poucos emojis, só onde ajudam." if d.emojis else "Não use emojis.")
+    if d.emojis:
+        linhas.append(f"OBRIGATÓRIO: use de {EMOJIS[d.tamanho]} emojis coloridos ligados ao tema, espalhados pelo "
+                      "texto: um na primeira linha e os outros no começo ou no fim dos parágrafos.")
+    else:
+        linhas.append("Não use emojis.")
     return "\n".join(linhas)
